@@ -21,3 +21,30 @@ jobs:
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
+      - name: Verify generated site
+        run: |
+          echo "--- generated index pages ---"
+          find _site -maxdepth 2 -name "index.html" | sort
+          echo "--- content checks ---"
+          grep -q "Junteng Liu" _site/index.html && echo "OK: name in about page"
+          grep -q "First-year PhD candidate at HKUST NLP Group" _site/index.html && echo "OK: bio"
+          grep -q "Shanghai Jiao Tong University" _site/index.html && echo "OK: SJTU"
+          grep -q "MINIMAX" _site/index.html && echo "OK: MINIMAX"
+          grep -q "Tencent WXG" _site/index.html && echo "OK: Tencent WXG"
+          grep -q "Shanghai AI Lab" _site/index.html && echo "OK: Shanghai AI Lab"
+          grep -q "SynLogic" _site/index.html && echo "OK: SynLogic in about"
+          grep -q "On the Perception Bottleneck of VLMs for Chart Understanding" _site/index.html && echo "OK: Perception Bottleneck in about"
+          grep -q "On the Universal Truthfulness Hyperplane Inside LLMs" _site/index.html && echo "OK: Truthfulness in about"
+          grep -q "In-Context Sharpness as Alerts" _site/index.html && echo "OK: In-Context Sharpness in about"
+          grep -q "C-Eval" _site/index.html && echo "OK: C-Eval in about"
+          grep -q "Composing Parameter-Efficient Modules" _site/index.html && echo "OK: Composing in about"
+          grep -q "jliugi@connect.ust.hk" _site/index.html && echo "OK: email"
+          grep -q "Vicent0205" _site/index.html && echo "OK: GitHub"
+          grep -q "junteng88716710" _site/index.html && echo "OK: X"
+          test -f _site/publications/index.html && echo "OK: publications page generated"
+          grep -q "SynLogic" _site/publications/index.html && echo "OK: SynLogic on publications page"
+          grep -q "On the Perception Bottleneck of VLMs for Chart Understanding" _site/publications/index.html && echo "OK: Perception Bottleneck on publications page"
+          grep -q "On the Universal Truthfulness Hyperplane Inside LLMs" _site/publications/index.html && echo "OK: Truthfulness on publications page"
+          grep -q "In-Context Sharpness as Alerts" _site/publications/index.html && echo "OK: In-Context Sharpness on publications page"
+          grep -q "C-Eval" _site/publications/index.html && echo "OK: C-Eval on publications page"
+          grep -q "Composing Parameter-Efficient Modules" _site/publications/index.html && echo "OK: Composing on publications page"
